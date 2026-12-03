@@ -13,7 +13,7 @@
   },
   "vars": {
     "ENTRY_PATH": "/jim",
-    "BACKEND_ORIGIN": "http://print-backend.internal:8080",
+    "BACKEND_ORIGIN": "http://10.0.0.111:1020",
     "POLL_INTERVAL_MS": "5000"
   },
   "vpc_services": [
