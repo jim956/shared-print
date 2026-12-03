@@ -1,0 +1,15 @@
+server:
+  port: ${SERVER_PORT:8080}
+spring:
+  servlet:
+    multipart:
+      max-file-size: ${PRINT_MAX_FILE_SIZE:20MB}
+      max-request-size: ${PRINT_MAX_REQUEST_SIZE:21MB}
+printing:
+  host: ${CUPS_HOST:10.0.0.111}
+  port: ${CUPS_PORT:631}
+  printer: ${CUPS_PRINTER:HP_LaserJet_1020}
+  tls: ${CUPS_TLS:false}
+  user: ${CUPS_USER:jim}
+  password: ${CUPS_PASSWORD:}
+  timeout: ${CUPS_TIMEOUT:30s}

@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+dist/
+target/
+.wrangler/
+.env*
+.dev.vars*
+*.p12
+*.jks
+backend/config/
