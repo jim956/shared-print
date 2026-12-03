@@ -25,7 +25,7 @@ export default {
       try {
         const headers = new Headers()
         if (method === 'POST') headers.set('Content-Type', request.headers.get('Content-Type') ?? '')
-        const result = await env.PRINT_SERVICE.fetch(new URL(path, env.BACKEND_ORIGIN).href, {
+        const result = await env.VPC_SERVICE.fetch(new URL(path, env.BACKEND_ORIGIN).href, {
           method, headers, body: method === 'POST' ? request.body : undefined, redirect: 'manual'
         })
         if (!result.ok && !result.headers.get('Content-Type')?.includes('application/json'))

@@ -14,7 +14,7 @@
 | 配置项 | 用途 |
 | --- | --- |
 | `vars.ENTRY_PATH` | 默认 `/jim`，允许如 `/office/print` 的多段路径。页面、静态资源和 API 均位于入口下，其他路径返回 404。 |
-| `vpc_services[0].service_id` | 将全零占位符替换为后端 HTTP VPC Service 的真实 ID。绑定名为 `PRINT_SERVICE`。 |
+| `vpc_services[0].service_id` | 将全零占位符替换为后端 HTTP VPC Service 的真实 ID。绑定名为 `VPC_SERVICE`。 |
 | `vars.BACKEND_ORIGIN` | 后端源地址。协议应与 VPC Service 一致，使用 HTTPS 时主机名参与 TLS 校验。实际目标主机和端口由 Cloudflare 的 VPC Service 设置决定。 |
 | `vars.POLL_INTERVAL_MS` | 页面自动刷新间隔，单位毫秒，最小 1000，默认 5000。 |
 | `name` | Cloudflare Worker 名称。 |

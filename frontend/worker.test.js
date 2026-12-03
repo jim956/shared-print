@@ -5,7 +5,7 @@ import worker from './worker.js'
 const env = {
   ENTRY_PATH: '/office/print', BACKEND_ORIGIN: 'http://internal:8080', POLL_INTERVAL_MS: '5000',
   ASSETS: { fetch: req => new Response(new URL(req.url).pathname) },
-  PRINT_SERVICE: { fetch: url => Response.json({ path: new URL(url).pathname }) }
+  VPC_SERVICE: { fetch: url => Response.json({ path: new URL(url).pathname }) }
 }
 const get = (path, init, settings = env) => worker.fetch(new Request('https://desk.example' + path, init), settings)
 
@@ -24,9 +24,9 @@ test('mutations require same origin and explicit API routes', async () => {
 })
 test('unreachable VPC and CUPS errors remain distinguishable', async () => {
   const path = '/office/print/api/status'
-  const offline = await get(path, {}, {...env, PRINT_SERVICE:{fetch(){ throw Error() }}})
+  const offline = await get(path, {}, {...env, VPC_SERVICE:{fetch(){ throw Error() }}})
   assert.equal((await offline.json()).code, 'backend_offline')
-  const cups = await get(path, {}, {...env, PRINT_SERVICE:{fetch:() => Response.json({error:'CUPS'}, {status:502})}})
+  const cups = await get(path, {}, {...env, VPC_SERVICE:{fetch:() => Response.json({error:'CUPS'}, {status:502})}})
   assert.equal(cups.status, 502)
   assert.deepEqual(await cups.json(), {error:'CUPS'})
 })
