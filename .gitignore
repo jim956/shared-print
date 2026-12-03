@@ -8,4 +8,3 @@ target/
 *.p12
 *.jks
 backend/config/
-frontend/wrangler.jsonc

@@ -17,6 +17,10 @@
     "POLL_INTERVAL_MS": "5000"
   },
   "vpc_services": [
-    { "binding": "PRINT_SERVICE", "service_id": "00000000-0000-0000-0000-000000000000" }
+    {
+      "binding": "VPC_SERVICE",
+      "service_id": "01a239cc-dd98-7fc1-8f6b-196fe03cdb51",
+      "remote": true
+    }
   ]
 }
