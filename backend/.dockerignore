@@ -1,3 +1,4 @@
-target
+target/*
+!target/print-desk-*.jar
 .env*
 *.p12

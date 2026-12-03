@@ -48,17 +48,23 @@ npm run check:worker
 
 默认使用内网 IPP。现场队列允许匿名查询；提交和取消权限取决于 CUPS 的操作策略。使用私有 CA 的 IPPS 时，将 CA 导入 JVM 信任库，挂载信任库，并通过 `JAVA_TOOL_OPTIONS` 配置 `-Djavax.net.ssl.trustStore=/挂载路径`。主机名需与证书匹配。
 
-在项目根目录构建后端镜像：
+镜像不现场编译，直接使用本地打好的 jar。先用 Java 17 和 Maven 3.9 在 `backend` 目录打包：
+
+```sh
+cd backend
+mvn package
+```
+
+然后在项目根目录构建镜像：
 
 ```sh
 docker build -t shared-print-backend ./backend
 ```
 
-也可以用 Java 17 和 Maven 3.9 在本地打包：
+也可以在本地直接运行：
 
 ```sh
 cd backend
-mvn package
 java -jar target/print-desk-1.0.0.jar
 ```
 
