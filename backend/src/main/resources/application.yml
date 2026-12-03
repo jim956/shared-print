@@ -16,3 +16,5 @@ printing:
   user: ${printing.user}
   password: ${printing.password}
   timeout: ${printing.timeout:30s}
+  usb-sys-root: ${PRINT_USB_SYS_ROOT:/cups-host-sys}
+  usb-serial: ${PRINT_USB_SERIAL:}

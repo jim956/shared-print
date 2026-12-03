@@ -24,7 +24,7 @@ class PrintApi {
     @GetMapping("/status")
     Map<String,Object> status() {
         var groups = cups.call(0x0b, Attr.requested("printer-state", "printer-state-reasons",
-            "printer-state-message", "printer-is-accepting-jobs"), null, 4);
+            "printer-state-message", "printer-is-accepting-jobs", "device-uri"), null, 4);
         if (groups.isEmpty()) throw new ResponseStatusException(BAD_GATEWAY, "CUPS 未返回打印机状态");
         var printer = groups.get(0);
         var reasons = printer.getOrDefault("printer-state-reasons", List.of());
@@ -37,6 +37,17 @@ class PrintApi {
         else if (reasons.stream().anyMatch(r -> r.endsWith("-error") || r.startsWith("media-jam") || r.startsWith("media-empty"))
                 || !accepting || state.equals("5")) code = "error";
         else code = switch (state) { case "3" -> "idle"; case "4" -> "printing"; default -> "unknown"; };
+        if (!code.equals("offline")) {
+            String serial = cups.config.usbSerial();
+            if (serial == null || serial.isBlank()) {
+                String uri = first(printer, "device-uri", "");
+                var match = java.util.regex.Pattern.compile("[?&]serial=([^&#]+)").matcher(uri);
+                if (match.find()) serial = match.group(1);
+            }
+            var presence = UsbPresence.read(cups.config.usbSysRoot(), serial);
+            if (presence == UsbPresence.ABSENT) code = "offline";
+            else if (presence == UsbPresence.UNKNOWN && code.equals("idle")) code = "queue_idle";
+        }
         return Map.of("printer", cups.config.printer(), "state", code, "accepting", accepting,
             "message", message, "reasons", reasons);
     }

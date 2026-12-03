@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 
-const labels = { loading: '正在连接', idle: '打印机空闲', printing: '正在打印', offline: '打印机关机 / 离线',
+const labels = { loading: '正在连接', queue_idle: '队列空闲 · 设备状态未知', idle: '打印机空闲', printing: '正在打印', offline: '打印机关机 / 离线',
   error: '打印机错误', backend_offline: '后端离线', cups_error: 'CUPS 通信异常', unknown: '状态未知' }
 const jobStates = { 3: '等待打印', 4: '已保留', 5: '正在打印', 6: '已暂停', 7: '已取消', 8: '已终止', 9: '已完成' }
 const device = ref({ state: 'loading' })

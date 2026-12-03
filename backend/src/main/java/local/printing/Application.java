@@ -11,7 +11,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 public class Application {
     @ConfigurationProperties("printing")
     public record Settings(String host, int port, String printer, boolean tls, String user,
-                           String password, Duration timeout) {}
+                           String password, Duration timeout, String usbSysRoot, String usbSerial) {}
 
     public static void main(String[] args) {
         SpringApplication.run(Application.class, args);
