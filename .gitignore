@@ -8,3 +8,17 @@ target/
 *.p12
 *.jks
 backend/config/
+
+.idea/
+*.iml
+.vscode/
+*.swp
+*.log
+logs/
+*.pem
+*.key
+Thumbs.db
+.env
+.env.*
+!.env.example
+application-*
